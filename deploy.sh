@@ -7,9 +7,16 @@ VPS_DIR="/var/www/cuthongminh.com/frontend"
 IMAGE_NAME="registry.gitlab.com/mikamokedo/cuthongminh"
 IMAGE_TAG="latest"
 IMAGE_TAR="/tmp/cuthongminh-web.tar"
-VPS_PASS='xAJz?#s5n20b'
+# SSH key (no password in this file). Created by: ssh-keygen -t ed25519 -f ~/.ssh/cuthongminh_vps
+SSH_KEY="${SSH_KEY:-$HOME/.ssh/cuthongminh_vps}"
+SSH_OPTS="-i $SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
 
 echo "🚀 Starting deployment to $VPS_IP..."
+
+if [ ! -f "$SSH_KEY" ]; then
+    echo "❌ SSH key not found: $SSH_KEY (see the SSH_KEY comment at the top of this script)"
+    exit 1
+fi
 
 # Step 0: Ensure env is set up
 ENV_FILE=".env.local"
@@ -58,7 +65,7 @@ echo "✅ Docker image saved! Size: $(du -h ${IMAGE_TAR} | cut -f1)"
 
 # Step 3: Transfer image to VPS
 echo "📦 Transferring Docker image to server (this may take a while)..."
-sshpass -p "$VPS_PASS" rsync -avz --progress -e "ssh -o StrictHostKeyChecking=no" ${IMAGE_TAR} "$VPS_USER@$VPS_IP:/tmp/"
+rsync -avz --progress -e "ssh $SSH_OPTS" ${IMAGE_TAR} "$VPS_USER@$VPS_IP:/tmp/"
 
 if [ $? -ne 0 ]; then
     echo "❌ Failed to transfer image to server."
@@ -69,7 +76,7 @@ echo "✅ Image transferred successfully!"
 
 # Step 4: Sync docker-compose and env files
 echo "📄 Syncing config files to server..."
-sshpass -p "$VPS_PASS" rsync -avz -e "ssh -o StrictHostKeyChecking=no" docker-compose.deploy.yml "$VPS_USER@$VPS_IP:$VPS_DIR/"
+rsync -avz -e "ssh $SSH_OPTS" docker-compose.deploy.yml "$VPS_USER@$VPS_IP:$VPS_DIR/"
 
 if [ $? -ne 0 ]; then
     echo "❌ Failed to sync config files."
@@ -78,14 +85,14 @@ fi
 
 # Step 5: Stop Watchtower (prevents it from pulling old GHCR image over our local deploy)
 echo "🛑 Stopping Watchtower to prevent GHCR overwrite..."
-sshpass -p "$VPS_PASS" ssh -o StrictHostKeyChecking=no "$VPS_USER@$VPS_IP" "\
+ssh $SSH_OPTS "$VPS_USER@$VPS_IP" "\
   docker stop watchtower 2>/dev/null; \
   docker rm watchtower 2>/dev/null; \
   echo 'Watchtower stopped'"
 
 # Step 6: Load image and restart container on VPS
 echo "🐳 Loading image and starting container on server..."
-sshpass -p "$VPS_PASS" ssh -o StrictHostKeyChecking=no "$VPS_USER@$VPS_IP" "\
+ssh $SSH_OPTS "$VPS_USER@$VPS_IP" "\
   docker load -i /tmp/cuthongminh-web.tar && \
   rm -f /tmp/cuthongminh-web.tar && \
   cd $VPS_DIR && \
