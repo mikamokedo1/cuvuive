@@ -1,6 +1,6 @@
-// Banner giới thiệu ZChat cho phụ huynh (quản lý Zalo của con), trỏ về zachat.vn/phu-huynh.
+// Banner giới thiệu ZaChat cho phụ huynh (quản lý Zalo của con), trỏ về zachat.vn/phu-huynh.
 // Ảnh tự host trong public/images/partners/zchat (CSP img-src chỉ cho phép 'self' và CDN của Cú Thông Minh);
-// bản gốc và script tạo ảnh nằm ở dự án ZChat: landing/scripts/banners/build.mjs.
+// bản gốc và script tạo ảnh nằm ở dự án ZaChat: landing/scripts/banners/build.mjs.
 
 type Placement = "trang-chu" | "blog" | "danh-sach-blog";
 
@@ -13,14 +13,13 @@ interface ZChatParentBannerProps {
 }
 
 const IMG = "/images/partners/zchat";
-const ALT =
-  "Con bắt đầu dùng Zalo? Cùng con kết nối, bố mẹ xem tin nhắn và nhận thông báo khi có người lạ nhắn cho con. Tìm hiểu cách dùng cùng con trên ZChat.";
+const ALT = "ZaChat — Quản lý Zalo con cái an toàn";
 
 export function ZChatParentBanner({ placement, variant = "responsive", className = "" }: ZChatParentBannerProps) {
   const href = `https://zachat.vn/phu-huynh?utm_source=cuthongminh&utm_medium=banner&utm_campaign=phu-huynh&utm_content=${placement}`;
 
   return (
-    <aside aria-label="Giới thiệu ZChat cho phụ huynh" className={className}>
+    <aside aria-label="Giới thiệu ZaChat cho phụ huynh" className={className}>
       <p className="mb-2 text-[11px] font-medium text-slate-400">Sản phẩm cùng đội ngũ Cú Thông Minh</p>
       <a
         href={href}
