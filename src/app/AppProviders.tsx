@@ -36,6 +36,9 @@ const RouteChangeAudioCleanup = dynamic(
   { ssr: false },
 );
 
+// Global host for react-hot-toast (upgrade, checkout and earn pages call toast())
+const Toaster = dynamic(() => import("react-hot-toast").then((mod) => mod.Toaster), { ssr: false });
+
 export function AppProviders() {
   return (
     <>
@@ -46,6 +49,7 @@ export function AppProviders() {
       <ClientDynamicComponents />
       <SessionTrackerListener />
       <RouteChangeAudioCleanup />
+      <Toaster position="top-center" />
     </>
   );
 }

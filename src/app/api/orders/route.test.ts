@@ -4,7 +4,8 @@ import { vi, describe, it, expect, beforeEach } from 'vitest';
 
 // --- MOCK DRIZZLE ORM DB ---
 const mockLimit = vi.fn();
-const mockWhere = vi.fn().mockReturnValue({ limit: mockLimit });
+const mockOrderBy = vi.fn().mockReturnValue({ limit: mockLimit });
+const mockWhere = vi.fn().mockReturnValue({ limit: mockLimit, orderBy: mockOrderBy });
 const mockFrom = vi.fn().mockReturnValue({ where: mockWhere });
 const mockSelect = vi.fn().mockReturnValue({ from: mockFrom });
 
@@ -25,6 +26,9 @@ vi.mock('@/db', () => ({
   }
 }));
 
+// Rate limiting is per IP and would trip after 5 requests in this file
+vi.mock('@/libs/utils/rate-limit', () => ({ applyRateLimit: () => null }));
+
 // --- MOCK SUPABASE ---
 const mockGetUser = vi.fn();
 vi.mock('@/libs/supabase/server', () => ({
@@ -38,6 +42,8 @@ vi.mock('@/libs/supabase/server', () => ({
 describe('POST /api/orders', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // Plan lookup and pending-order lookup both end in .limit(); default to "nothing found"
+    mockLimit.mockReset().mockResolvedValue([]);
   });
 
   const createRequest = (body: Record<string, unknown>) => {
@@ -109,5 +115,21 @@ describe('POST /api/orders', () => {
 
     // Verify Update was called to update cartCode
     expect(mockSet).toHaveBeenCalledWith({ cartCode: 'SEVQR55' });
+  });
+
+  it('Should reuse a recent pending order instead of creating a new one', async () => {
+    mockGetUser.mockResolvedValueOnce({ data: { user: { id: 'user_123' } } });
+
+    mockLimit.mockResolvedValueOnce([{ id: 'plan_id', price: 299000 }]); // plan
+    const pending = { id: 77, cartCode: 'SEVQR77', status: 'pending', amount: 299000 };
+    mockLimit.mockResolvedValueOnce([pending]); // existing pending order
+
+    const res = await POST(createRequest({ planCode: 'lifetime' }));
+    const json = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(json.order).toEqual(pending);
+    expect(mockInsert).not.toHaveBeenCalled();
+    expect(mockUpdate).not.toHaveBeenCalled();
   });
 });

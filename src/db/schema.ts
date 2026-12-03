@@ -186,11 +186,14 @@ export const orders = pgTable(
     status: orderStatusEnum("status").notNull().default("pending"), // "pending", "paid", "cancelled"
     cartCode: text("cart_code").notNull(), // e.g. "CUVUIVE1045"
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
+    // Set when the abandoned-checkout reminder email went out for this order
+    remindedAt: timestamp("reminded_at", { withTimezone: true }),
   },
   (table) => {
     return {
       userIdIdx: index("orders_user_id_idx").on(table.userId),
       planIdIdx: index("orders_plan_id_idx").on(table.planId),
+      statusCreatedIdx: index("orders_status_created_at_idx").on(table.status, table.createdAt),
     };
   },
 );

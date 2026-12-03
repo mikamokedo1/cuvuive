@@ -35,15 +35,25 @@ export function UpgradeActionButton({ planCode, priceFormatted, colorDef }: Upgr
         body: JSON.stringify({ planCode }),
       });
 
-      const data = await response.json();
+      if (response.status === 401) {
+        setIsLoading(false);
+        showPaywall("login", "/upgrade");
+        return;
+      }
 
-      // Redirect to the checkout page with the newly created order ID
+      const data = await response.json();
+      if (!response.ok || !data.order) {
+        throw new Error(
+          response.status === 429 ? "Ba mẹ thao tác nhanh quá, vui lòng thử lại sau một phút." : data.error,
+        );
+      }
+
+      // Redirect to the checkout page with the (new or reused pending) order ID
       router.push(`/upgrade/checkout?orderId=${data.order.id}`);
-    } catch (error: any) {
-      toast.error(error.message || "Đã xảy ra lỗi, vui lòng thử lại sau.");
+    } catch (error) {
+      toast.error((error instanceof Error && error.message) || "Đã xảy ra lỗi, vui lòng thử lại sau.");
       console.error("Order creation error:", error);
       setIsLoading(false); // only set to false if error, since if success it redirects
-      router.push("/auth/login?next=/upgrade");
     }
   };
 

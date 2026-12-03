@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/db";
 import { orders, plans } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { and, desc, eq, gt } from "drizzle-orm";
 import { createClient } from "@/libs/supabase/server";
 import { applyRateLimit } from "@/libs/utils/rate-limit";
 import { PREMIUM_PLAN_CODE } from "@/libs/constants/pricing";
+
+const PENDING_ORDER_REUSE_MS = 24 * 60 * 60 * 1000;
 
 export async function POST(request: NextRequest) {
   // Rate limit: 5 requests per minute per IP
@@ -39,6 +41,28 @@ export async function POST(request: NextRequest) {
 
     if (!plan) {
       return NextResponse.json({ error: "Plan not found" }, { status: 404 });
+    }
+
+    // Reuse the user's recent pending order instead of creating a new one on every click,
+    // so the transfer code they may already have copied stays valid.
+    const reuseCutoff = new Date(Date.now() - PENDING_ORDER_REUSE_MS);
+    const [pendingOrder] = await db
+      .select()
+      .from(orders)
+      .where(
+        and(
+          eq(orders.userId, user.id),
+          eq(orders.planId, plan.id),
+          eq(orders.status, "pending"),
+          eq(orders.amount, plan.price),
+          gt(orders.createdAt, reuseCutoff),
+        ),
+      )
+      .orderBy(desc(orders.createdAt))
+      .limit(1);
+
+    if (pendingOrder) {
+      return NextResponse.json({ order: pendingOrder });
     }
 
     // Get a unique base Cart Code (which we'll append the ID to later)
