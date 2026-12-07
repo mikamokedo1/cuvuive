@@ -1,8 +1,8 @@
 // Bank transfer details shown on the checkout page and in checkout reminder emails.
 // SePay matches incoming transfers to orders by the cart code in the transfer description.
-export const BANK_NAME = "VietinBank";
-export const ACCOUNT_NUM = "104879547120";
-export const ACCOUNT_HOLDER = "LE CAO QUY";
+export const BANK_NAME = "MBBank";
+export const ACCOUNT_NUM = "888222293";
+export const ACCOUNT_HOLDER = "CONG TY TNHH DRUNK CODE";
 
 export const SITE_URL = "https://cuthongminh.com";
 export const SUPPORT_EMAIL = "support@cuthongminh.com";
