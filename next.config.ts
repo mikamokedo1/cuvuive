@@ -107,9 +107,30 @@ const nextConfig: NextConfig = {
         source: "/",
         headers: [
           {
+            key: "Content-Signal",
+            value: "ai-train=no, search=yes, ai-input=yes",
+          },
+          {
             key: "Link",
             value:
-              '<https://cuthongminh.com/llms.txt>; rel="alternate"; type="text/plain"; title="LLMs.txt", <https://cuthongminh.com/llms-full.txt>; rel="alternate"; type="text/plain"; title="LLMs Full.txt"',
+              '</.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="service-desc", </.well-known/mcp/server-card.json>; rel="service-desc", </.well-known/agent-skills/index.json>; rel="related", <https://cuthongminh.com/llms.txt>; rel="alternate"; type="text/plain"; title="LLMs.txt", <https://cuthongminh.com/llms-full.txt>; rel="alternate"; type="text/plain"; title="LLMs Full.txt"',
+          },
+        ],
+      },
+      {
+        source: "/.well-known/:path*",
+        headers: [
+          {
+            key: "Access-Control-Allow-Origin",
+            value: "*",
+          },
+          {
+            key: "Access-Control-Allow-Methods",
+            value: "GET, POST, OPTIONS",
+          },
+          {
+            key: "Access-Control-Allow-Headers",
+            value: "Accept, Content-Type",
           },
         ],
       },

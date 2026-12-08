@@ -2,11 +2,22 @@ import { updateSession } from "@/libs/supabase/proxy";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  // Fast-path public machine/agent discovery endpoints without Supabase session overhead
+  if (
+    pathname.startsWith("/.well-known/") ||
+    pathname === "/api/mcp" ||
+    pathname.startsWith("/api/public/") ||
+    pathname === "/openapi.json"
+  ) {
+    return NextResponse.next();
+  }
+
   // Markdown content negotiation (Cloudflare Markdown for Agents standard).
-  // When an AI agent sends `Accept: text/markdown`, serve markdown instead of HTML.
+  // When an AI agent sends `Accept: text/markdown`, serve markdown with Search for Agents front-matter.
   const accept = request.headers.get("accept") || "";
   if (accept.includes("text/markdown")) {
-    const pathname = request.nextUrl.pathname;
     const isContentPage =
       !pathname.startsWith("/api/") &&
       !pathname.startsWith("/auth/") &&
@@ -17,10 +28,8 @@ export async function proxy(request: NextRequest) {
 
     if (isContentPage) {
       const url = request.nextUrl.clone();
-      url.pathname = "/llms-full.txt";
-      return NextResponse.rewrite(url, {
-        headers: { "Content-Type": "text/markdown; charset=utf-8" },
-      });
+      url.pathname = "/api/public/markdown";
+      return NextResponse.rewrite(url);
     }
   }
 
