@@ -62,19 +62,6 @@ const HOME_FAQ_ITEMS: FAQItem[] = [
   },
 ];
 
-const TestimonialSlider = dynamic(
-  () => import("@/components/common/TestimonialSlider").then((mod) => mod.TestimonialSlider),
-  {
-    loading: () => (
-      <div className="bg-orange-50 rounded-[3rem] p-8 lg:p-16 border border-orange-100 text-center animate-pulse">
-        <div className="h-8 bg-orange-100 rounded-xl w-3/4 mx-auto mb-8" />
-        <div className="h-6 bg-orange-100 rounded-xl w-1/2 mx-auto mb-4" />
-        <div className="h-4 bg-orange-100 rounded-xl w-1/3 mx-auto" />
-      </div>
-    ),
-  },
-);
-
 import LatestBlogs from "@/components/blog/LatestBlogs";
 import { ZChatParentBanner } from "@/components/common/ZChatParentBanner";
 
@@ -108,12 +95,6 @@ export default function Home() {
       "@type": "Offer",
       price: "0",
       priceCurrency: "VND",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      bestRating: "5",
-      ratingCount: "1000",
     },
     publisher: {
       "@type": "Organization",
@@ -189,7 +170,7 @@ export default function Home() {
 
           {/* Social Proof Stats */}
           <div className="container mx-auto px-6 relative z-10 mt-16">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-3xl mx-auto">
               <div className="text-center p-4 rounded-2xl bg-white/70 backdrop-blur-sm border border-slate-100 shadow-sm">
                 <div className="flex items-center justify-center gap-1 mb-1">
                   <Gamepad2 className="w-5 h-5 text-orange-500" />
@@ -208,16 +189,7 @@ export default function Home() {
                 </div>
                 <p className="text-xs md:text-sm font-semibold text-slate-500">Phụ huynh tin dùng</p>
               </div>
-              <div className="text-center p-4 rounded-2xl bg-white/70 backdrop-blur-sm border border-slate-100 shadow-sm">
-                <div className="flex items-center justify-center gap-1 mb-1">
-                  <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
-                  <span className="text-2xl md:text-3xl font-extrabold font-[family-name:var(--font-baloo-2)] text-slate-900">
-                    4.9/5
-                  </span>
-                </div>
-                <p className="text-xs md:text-sm font-semibold text-slate-500">Đánh giá</p>
-              </div>
-              <div className="text-center p-4 rounded-2xl bg-white/70 backdrop-blur-sm border border-slate-100 shadow-sm">
+              <div className="col-span-2 md:col-span-1 text-center p-4 rounded-2xl bg-white/70 backdrop-blur-sm border border-slate-100 shadow-sm">
                 <div className="flex items-center justify-center gap-1 mb-1">
                   <Shield className="w-5 h-5 text-green-500" />
                   <span className="text-2xl md:text-3xl font-extrabold font-[family-name:var(--font-baloo-2)] text-slate-900">
@@ -583,27 +555,6 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </div>
-          </section>
-        </ScrollReveal>
-
-        {/* Testimonial / Social Proof (Slider) */}
-        <ScrollReveal delay={100}>
-          <section className="py-24 bg-white relative">
-            <div className="container mx-auto px-6 max-w-5xl">
-              <div className="text-center mb-16">
-                <h3
-                  id="phu-huynh"
-                  className="text-4xl md:text-5xl font-bold font-[family-name:var(--font-baloo-2)] text-slate-900 mb-6 tracking-tight"
-                >
-                  Phụ huynh nói gì về <span className="text-orange-500">Cú Thông Minh</span>?
-                </h3>
-                <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
-                  Hàng ngàn gia đình đã tin công ứng dụng để làm bạn đồng hành cùng bé mỗi ngày.
-                </p>
-              </div>
-
-              <TestimonialSlider />
             </div>
           </section>
         </ScrollReveal>
