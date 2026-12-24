@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 const LogoLong = "https://assets.cuthongminh.com/assets/logo-long.webp";
 import { Facebook, Video, Youtube, Mail, Phone, ShieldCheck, Ban, Lock } from "lucide-react";
+import { COMPANY } from "@/libs/constants/company";
 
 export function Footer() {
   return (
@@ -243,6 +244,46 @@ export function Footer() {
                     Điều khoản sử dụng
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    href="/chinh-sach-gia"
+                    className="text-slate-500 hover:text-[#FF9C01] text-sm transition-colors"
+                  >
+                    Chính sách về giá
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/chinh-sach-thanh-toan"
+                    className="text-slate-500 hover:text-[#FF9C01] text-sm transition-colors"
+                  >
+                    Chính sách thanh toán
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/dieu-kien-cung-cap-dich-vu"
+                    className="text-slate-500 hover:text-[#FF9C01] text-sm transition-colors"
+                  >
+                    Điều kiện cung cấp dịch vụ
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/cham-dut-va-hoan-tien"
+                    className="text-slate-500 hover:text-[#FF9C01] text-sm transition-colors"
+                  >
+                    Chấm dứt dịch vụ &amp; hoàn tiền
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/giai-quyet-khieu-nai"
+                    className="text-slate-500 hover:text-[#FF9C01] text-sm transition-colors"
+                  >
+                    Giải quyết khiếu nại
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>
@@ -265,8 +306,36 @@ export function Footer() {
         </div>
 
         <div className="pt-6 border-t border-slate-50 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-400 text-xs font-medium">
-          <p>&copy; {new Date().getFullYear()} Cú Thông Minh Educational. All rights reserved.</p>
-          <p>Mỗi bài học là một nụ cười cho con.</p>
+          <div className="space-y-1 text-center md:text-left">
+            <p className="text-slate-600 font-semibold">
+              &copy; {new Date().getFullYear()} {COMPANY.LEGAL_NAME} — Cú Thông Minh (cuthongminh.com). All rights
+              reserved.
+            </p>
+            <p>
+              MST: {COMPANY.TAX_CODE} &bull; Cấp ngày {COMPANY.ISSUE_DATE} tại {COMPANY.ISSUING_AUTHORITY}
+            </p>
+            <p>
+              Trụ sở: {COMPANY.ADDRESS} &bull; Đại diện pháp luật: {COMPANY.LEGAL_REPRESENTATIVE} (
+              {COMPANY.LEGAL_REPRESENTATIVE_TITLE})
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center gap-4">
+            <p>Mỗi bài học là một nụ cười cho con.</p>
+            <a
+              href="https://online.gov.vn/nen-tang/9fc74167-dff4-4195-98af-ee2a234935eb"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Đã xác nhận với Bộ Công Thương"
+              className="shrink-0"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/da-thong-bao-bct.png"
+                alt="Đã xác nhận với Bộ Công Thương"
+                style={{ height: "44px" }}
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

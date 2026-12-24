@@ -2,6 +2,7 @@ import { ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { HeaderHomeWithSearch } from "@/components/layout/HeaderHomeWithSearch";
 import { Footer } from "@/components/layout/Footer";
+import { COMPANY } from "@/libs/constants/company";
 
 export const metadata: Metadata = {
   title: "Chính sách bảo mật | Cú Thông Minh",
@@ -30,14 +31,15 @@ export default function PrivacyPage() {
           <h1 className="text-4xl md:text-5xl font-bold font-[family-name:var(--font-baloo-2)] text-slate-900 mb-4 tracking-tight">
             Chính Sách Bảo Mật
           </h1>
-          <p className="text-lg text-slate-500">Cập nhật lần cuối: 23 tháng 3, 2026</p>
+          <p className="text-lg text-slate-500">Cập nhật lần cuối: 07 tháng 12, 2026</p>
         </div>
 
         <div className="bg-white rounded-[2rem] shadow-sm border border-slate-100 p-8 md:p-12 prose prose-slate max-w-none prose-headings:font-[family-name:var(--font-baloo-2)] prose-headings:text-slate-900 prose-a:text-[#FF9C01] hover:prose-a:text-orange-600">
           <p className="lead text-lg text-slate-600 font-medium mb-8">
-            Chào mừng bạn đến với Cú Thông Minh. Việc bảo vệ dữ liệu cá nhân của người dùng, đặc biệt là trẻ em, là ưu
-            tiên hàng đầu của chúng tôi. Chính sách này giải thích cách chúng tôi thu thập, sử dụng và bảo vệ thông tin
-            của bạn.
+            Chào mừng bạn đến với Cú Thông Minh — nền tảng giáo dục trực tuyến thuộc sở hữu và vận hành bởi{" "}
+            <strong>{COMPANY.LEGAL_NAME}</strong> (MST: <strong>{COMPANY.TAX_CODE}</strong>). Việc bảo vệ dữ liệu cá
+            nhân của người dùng, đặc biệt là trẻ em, là ưu tiên hàng đầu của chúng tôi. Chính sách này giải thích cách
+            chúng tôi thu thập, sử dụng và bảo vệ thông tin của bạn.
           </p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4 border-b pb-2">1. Thông tin chúng tôi thu thập</h2>
@@ -147,14 +149,17 @@ export default function PrivacyPage() {
           </p>
           <ul className="space-y-2 text-slate-600">
             <li>
-              <strong>Email:</strong> hotro@cuthongminh.com
+              <strong>Đơn vị quản lý:</strong> {COMPANY.LEGAL_NAME} (MST: {COMPANY.TAX_CODE})
             </li>
             <li>
-              <strong>Hotline:</strong> 0888222293
+              <strong>Email:</strong> {COMPANY.SUPPORT_EMAIL} (hoặc hotro@cuthongminh.com)
             </li>
-            {/* <li>
-              <strong>Địa chỉ:</strong> [Địa chỉ văn phòng công ty]
-            </li> */}
+            <li>
+              <strong>Hotline:</strong> {COMPANY.HOTLINE_DISPLAY}
+            </li>
+            <li>
+              <strong>Địa chỉ trụ sở:</strong> {COMPANY.ADDRESS}
+            </li>
           </ul>
         </div>
       </main>

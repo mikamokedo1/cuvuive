@@ -7,12 +7,13 @@ import { Brain, Heart, BookOpenText, Users, Gamepad2, Rocket, ShieldCheck, Messa
 const LogoLong = "https://assets.cuthongminh.com/assets/logo.webp";
 import { FAQSchema, type FAQItem } from "@/components/common/FAQSchema";
 import { SpeakableSchema } from "@/components/common/SpeakableSchema";
+import { COMPANY } from "@/libs/constants/company";
 
 const ABOUT_FAQ_ITEMS: FAQItem[] = [
   {
     question: "Ai đứng sau Cú Thông Minh?",
     answer:
-      "Cú Thông Minh được phát triển bởi đội ngũ gồm các giáo viên tâm huyết, các chuyên gia giáo dục sớm và kỹ sư công nghệ, đặt sứ mệnh biến công nghệ thành công cụ giáo dục tích cực cho trẻ nhỏ.",
+      `Cú Thông Minh được phát triển và vận hành bởi ${COMPANY.LEGAL_NAME} (MST: ${COMPANY.TAX_CODE}) cùng đội ngũ giáo viên tâm huyết, chuyên gia giáo dục sớm và kỹ sư công nghệ, đặt sứ mệnh biến công nghệ thành công cụ giáo dục tích cực cho trẻ nhỏ.`,
   },
   {
     question: "Nội dung trên Cú Thông Minh được kiểm duyệt như thế nào?",

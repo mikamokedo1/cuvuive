@@ -10,6 +10,12 @@ const publicPaths = [
   "/editorial-policy",
   "/privacy",
   "/terms",
+  "/chinh-sach-giao-dich",
+  "/chinh-sach-gia",
+  "/chinh-sach-thanh-toan",
+  "/dieu-kien-cung-cap-dich-vu",
+  "/cham-dut-va-hoan-tien",
+  "/giai-quyet-khieu-nai",
   "/feedback",
   "/api/",
   // Group landing pages (SEO)

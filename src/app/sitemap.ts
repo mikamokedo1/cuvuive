@@ -92,6 +92,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: `${baseUrl}/chinh-sach-giao-dich`,
+      lastModified: getLatestMtime("src/app/chinh-sach-giao-dich/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/chinh-sach-gia`,
+      lastModified: getLatestMtime("src/app/chinh-sach-gia/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/chinh-sach-thanh-toan`,
+      lastModified: getLatestMtime("src/app/chinh-sach-thanh-toan/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/dieu-kien-cung-cap-dich-vu`,
+      lastModified: getLatestMtime("src/app/dieu-kien-cung-cap-dich-vu/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/cham-dut-va-hoan-tien`,
+      lastModified: getLatestMtime("src/app/cham-dut-va-hoan-tien/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/giai-quyet-khieu-nai`,
+      lastModified: getLatestMtime("src/app/giai-quyet-khieu-nai/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
       url: `${baseUrl}/feedback`,
       lastModified: getLatestMtime("src/app/feedback/page.tsx"),
       changeFrequency: "monthly",
