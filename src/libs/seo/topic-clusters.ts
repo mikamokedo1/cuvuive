@@ -121,6 +121,7 @@ export const TOPIC_CLUSTERS: Record<GameGroupType, TopicCluster> = {
       "kham-pha-dia-hinh",
       "trang-phuc-cac-quoc-gia",
       "nhan-biet-quoc-ky",
+      "hoat-dong-tet-cho-be",
     ],
   },
   music: {
