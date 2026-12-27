@@ -1,7 +1,9 @@
 import { FileText } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { HeaderHomeWithSearch } from "@/components/layout/HeaderHomeWithSearch";
 import { Footer } from "@/components/layout/Footer";
+import { COMPANY } from "@/libs/constants/company";
 
 export const metadata: Metadata = {
   title: "Điều khoản sử dụng | Cú Thông Minh",
@@ -30,14 +32,15 @@ export default function TermsPage() {
           <h1 className="text-4xl md:text-5xl font-bold font-[family-name:var(--font-baloo-2)] text-slate-900 mb-4 tracking-tight">
             Điều Khoản Sử Dụng
           </h1>
-          <p className="text-lg text-slate-500">Cập nhật lần cuối: 2 tháng 11, 2026</p>
+          <p className="text-lg text-slate-500">Cập nhật lần cuối: 07 tháng 12, 2026</p>
         </div>
 
         <div className="bg-white rounded-[2rem] shadow-sm border border-slate-100 p-8 md:p-12 prose prose-slate max-w-none prose-headings:font-[family-name:var(--font-baloo-2)] prose-headings:text-slate-900 prose-a:text-[#FF9C01] hover:prose-a:text-orange-600">
           <p className="lead text-lg text-slate-600 font-medium mb-8">
-            Chào mừng bạn đến với Cú Thông Minh! Các Điều khoản sử dụng này ("Điều khoản") quy định quan hệ giữa Cú
-            Thông Minh ("Chúng tôi") và Bạn ("Người dùng", "Phụ huynh" hoặc "Người giám hộ") khi sử dụng ứng dụng và các
-            dịch vụ liên quan.
+            Chào mừng bạn đến với Cú Thông Minh! Các Điều khoản sử dụng này (&ldquo;Điều khoản&rdquo;) quy định quan hệ
+            giữa <strong>{COMPANY.LEGAL_NAME}</strong> (MST: <strong>{COMPANY.TAX_CODE}</strong> — đơn vị chủ quản nền
+            tảng Cú Thông Minh, &ldquo;Chúng tôi&rdquo;) và Bạn (&ldquo;Người dùng&rdquo;, &ldquo;Phụ huynh&rdquo; hoặc
+            &ldquo;Người giám hộ&rdquo;) khi sử dụng ứng dụng và các dịch vụ liên quan.
           </p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4 border-b pb-2">1. Chấp nhận Điều khoản</h2>
@@ -58,8 +61,8 @@ export default function TermsPage() {
           <h2 className="text-2xl font-bold mt-10 mb-4 border-b pb-2">3. Quyền Sở Hữu Trí Tuệ</h2>
           <ul className="space-y-2 text-slate-600">
             <li>
-              Tất cả hình ảnh động vật, thiết kế giao diện, logo (như Cú Vui Vẻ), mã nguồn, kịch bản trò chơi bài học
-              thuộc bản quyền và tài sản duy nhất của Cú Thông Minh Educational.
+              Tất cả hình ảnh động vật, thiết kế giao diện, logo (như Cú Thông Minh / Cú Vui Vẻ), mã nguồn, kịch bản trò
+              chơi bài học thuộc bản quyền và tài sản duy nhất của <strong>{COMPANY.LEGAL_NAME}</strong>.
             </li>
             <li>
               Người dùng được cấp một giấy phép không độc quyền, không thể chuyển nhượng để cài đặt ứng dụng và chỉ sử
@@ -80,7 +83,8 @@ export default function TermsPage() {
               trước đây vẫn có hiệu lực đến hết thời hạn.
             </li>
             <li>
-              Tất cả khoản thanh toán là khoản phí cuối cùng.
+              Chính sách giá, thanh toán, kích hoạt dịch vụ và đổi trả/hoàn tiền được áp dụng công khai theo{" "}
+              <Link href="/chinh-sach-giao-dich">Chính sách thanh toán &amp; giao dịch</Link>.
             </li>
           </ul>
 
@@ -107,17 +111,25 @@ export default function TermsPage() {
             phần cứng của người dùng hay đường truyền kết nối mạng không đảm bảo.
           </p>
 
-          <h2 className="text-2xl font-bold mt-10 mb-4 border-b pb-2">7. Liên hệ Hỗ trợ</h2>
+          <h2 className="text-2xl font-bold mt-10 mb-4 border-b pb-2">7. Giải quyết khiếu nại &amp; Liên hệ Hỗ trợ</h2>
           <p className="text-slate-600">
-            Nếu bạn có thắc mắc liên quan tới quy tụ điều khoản, báo cáo lỗi bất thường trên Tài khoản, vui lòng liên
-            hệ:
+            Mọi thắc mắc, yêu cầu hỗ trợ hoặc khiếu nại liên quan đến dịch vụ và giao dịch thanh toán được tiếp nhận và
+            xử lý trong vòng 03 – 07 ngày làm việc theo{" "}
+            <Link href="/chinh-sach-giao-dich#khieu-nai">Chính sách giải quyết khiếu nại</Link>. Quý phụ huynh vui lòng
+            liên hệ:
           </p>
           <ul className="space-y-2 text-slate-600">
             <li>
-              <strong>Email:</strong> hotro@cuthongminh.com
+              <strong>Đơn vị chủ quản:</strong> {COMPANY.LEGAL_NAME} (MST: {COMPANY.TAX_CODE})
             </li>
             <li>
-              <strong>Hotline:</strong> 0888222293
+              <strong>Địa chỉ trụ sở:</strong> {COMPANY.ADDRESS}
+            </li>
+            <li>
+              <strong>Email:</strong> {COMPANY.SUPPORT_EMAIL}
+            </li>
+            <li>
+              <strong>Hotline:</strong> {COMPANY.HOTLINE_DISPLAY}
             </li>
           </ul>
         </div>

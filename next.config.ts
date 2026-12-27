@@ -66,7 +66,8 @@ const nextConfig: NextConfig = {
           // GA4 sends hits to analytics.google.com, region*.google-analytics.com and www.google.com
           // (not only www.google-analytics.com), plus stats.g.doubleclick.net and the country Google domain
           // (www.google.com.vn) when Google Signals is on; worker-src allows canvas-confetti's blob worker.
-          "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://assets.cuthongminh.com https://vnlppyavpkuerviyszxg.supabase.co https://qr.sepay.vn https://*.google-analytics.com https://www.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.google.com.vn data: blob:; font-src 'self' data:; connect-src 'self' ws://localhost:* wss://localhost:* wss://cuthongminh.com wss://*.supabase.co https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.g.doubleclick.net https://www.google.com https://www.googletagmanager.com https://assets.cuthongminh.com; worker-src 'self' blob:; media-src 'self' https://assets.cuthongminh.com blob:;",
+          // qr.sepay.vn is in connect-src too: the checkout page fetches the QR image to save or share it.
+          "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://assets.cuthongminh.com https://vnlppyavpkuerviyszxg.supabase.co https://qr.sepay.vn https://*.google-analytics.com https://www.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.google.com.vn data: blob:; font-src 'self' data:; connect-src 'self' ws://localhost:* wss://localhost:* wss://cuthongminh.com wss://*.supabase.co https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.g.doubleclick.net https://www.google.com https://www.googletagmanager.com https://assets.cuthongminh.com https://qr.sepay.vn; worker-src 'self' blob:; media-src 'self' https://assets.cuthongminh.com blob:;",
       },
     ];
 
@@ -107,9 +108,30 @@ const nextConfig: NextConfig = {
         source: "/",
         headers: [
           {
+            key: "Content-Signal",
+            value: "ai-train=no, search=yes, ai-input=yes",
+          },
+          {
             key: "Link",
             value:
-              '<https://cuthongminh.com/llms.txt>; rel="alternate"; type="text/plain"; title="LLMs.txt", <https://cuthongminh.com/llms-full.txt>; rel="alternate"; type="text/plain"; title="LLMs Full.txt"',
+              '</.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="service-desc", </.well-known/mcp/server-card.json>; rel="service-desc", </.well-known/agent-skills/index.json>; rel="related", <https://cuthongminh.com/llms.txt>; rel="alternate"; type="text/plain"; title="LLMs.txt", <https://cuthongminh.com/llms-full.txt>; rel="alternate"; type="text/plain"; title="LLMs Full.txt"',
+          },
+        ],
+      },
+      {
+        source: "/.well-known/:path*",
+        headers: [
+          {
+            key: "Access-Control-Allow-Origin",
+            value: "*",
+          },
+          {
+            key: "Access-Control-Allow-Methods",
+            value: "GET, POST, OPTIONS",
+          },
+          {
+            key: "Access-Control-Allow-Headers",
+            value: "Accept, Content-Type",
           },
         ],
       },

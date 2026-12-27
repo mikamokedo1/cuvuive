@@ -8,21 +8,6 @@ export function TestimonialSlider() {
 
   const testimonials = [
     {
-      text: "Nhờ có Cú Thông Minh, hai bé nhà mình hào hứng học toán hơn hẳn. Mỗi tối đều nhắc mẹ cho chơi 'trò con cú'. Hình ảnh đẹp, dễ thương lắm!",
-      author: "Mẹ Thúy Hạnh",
-      role: "Phụ huynh bé 4 & 6 tuổi",
-    },
-    {
-      text: "Mình rất yên tâm khi bé chơi trên Cú Thông Minh vì không có quảng cáo độc hại. Tính năng học chữ cái bằng hình ảnh rất trực quan, bé nhận mặt chữ rất nhanh.",
-      author: "Bố Hoàng Nam",
-      role: "Phụ huynh bé 5 tuổi",
-    },
-    {
-      text: "Ứng dụng rất mượt, các trò chơi tìm điểm khác biệt giúp con rèn luyện sự tập trung rất tốt. Giao diện thân thiện và màu sắc tươi sáng thích hợp cho trẻ nhỏ.",
-      author: "Cô Mai Anh",
-      role: "Giáo viên mầm non",
-    },
-    {
       text: "Phần học Cảm xúc (EQ) thực sự độc đáo! Bọn trẻ học được cách nhận diện và đồng cảm qua những tình huống rất đời thường. Cực kỳ vote cho app!",
       author: "Mẹ Bảo Ngọc",
       role: "Phụ huynh bé 4 tuổi",

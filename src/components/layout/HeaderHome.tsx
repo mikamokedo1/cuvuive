@@ -89,12 +89,12 @@ export const HeaderHome = ({ blogSearchItems }: HeaderHomeProps) => {
           </Link>
 
           {/* Desktop Navigation — centered */}
-          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2">
+          <div className="hidden xl:flex items-center gap-0.5 2xl:gap-2">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm xl:text-base px-2.5 xl:px-4 py-2 rounded-full font-bold transition-all duration-200 whitespace-nowrap ${
+                className={`text-sm 2xl:text-base px-2.5 2xl:px-4 py-2 rounded-full font-bold transition-all duration-200 whitespace-nowrap ${
                   scrolled
                     ? "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                     : "text-slate-700 hover:bg-white/20 hover:text-slate-900"
@@ -151,7 +151,7 @@ export const HeaderHome = ({ blogSearchItems }: HeaderHomeProps) => {
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`lg:hidden p-2.5 rounded-full transition-colors duration-200 ${
+              className={`xl:hidden p-2.5 rounded-full transition-colors duration-200 ${
                 scrolled ? "text-slate-600 hover:bg-slate-100" : "text-slate-700 hover:bg-white/20"
               }`}
               aria-label={mobileMenuOpen ? "Đóng menu" : "Mở menu"}
@@ -166,7 +166,7 @@ export const HeaderHome = ({ blogSearchItems }: HeaderHomeProps) => {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 z-50 lg:hidden transition-opacity duration-300 ${
+        className={`fixed inset-0 z-50 xl:hidden transition-opacity duration-300 ${
           mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >

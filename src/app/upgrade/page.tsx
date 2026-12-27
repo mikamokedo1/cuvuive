@@ -12,7 +12,6 @@ import {
   Smartphone,
   Users,
   RefreshCw,
-  Star,
   ChevronDown,
   Sparkles,
   BookOpen,
@@ -56,24 +55,6 @@ const COMPARISON_FEATURES = [
   { label: "Lộ trình Tiền Lớp 1", free: false, premium: true, icon: Crown },
   { label: "Trò chơi sáng tạo (Vẽ, Piano)", free: false, premium: true, icon: Palette },
   { label: "Không quảng cáo", free: true, premium: true, icon: Shield },
-];
-
-const TESTIMONIALS = [
-  {
-    text: "Nhờ có Cú Thông Minh, hai bé nhà mình hào hứng học toán hơn hẳn. Mỗi tối đều nhắc mẹ cho chơi 'trò con cú'. Hình ảnh đẹp, dễ thương lắm!",
-    author: "Mẹ Thúy Hạnh",
-    role: "Phụ huynh bé 4 & 6 tuổi",
-  },
-  {
-    text: "Mình rất yên tâm khi bé chơi trên Cú Thông Minh vì không có quảng cáo độc hại. Bé nhận mặt chữ rất nhanh nhờ học bằng hình ảnh trực quan.",
-    author: "Bố Hoàng Nam",
-    role: "Phụ huynh bé 5 tuổi",
-  },
-  {
-    text: "Các trò chơi tìm điểm khác biệt giúp con rèn luyện sự tập trung rất tốt. Giao diện thân thiện và màu sắc tươi sáng phù hợp cho trẻ nhỏ.",
-    author: "Cô Mai Anh",
-    role: "Giáo viên mầm non",
-  },
 ];
 
 const FAQ_ITEMS = [
@@ -177,28 +158,6 @@ export default function UpgradePage() {
                 "@type": "Brand",
                 name: "Cú Thông Minh",
               },
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "4.8",
-                reviewCount: "156",
-                bestRating: "5",
-                worstRating: "1",
-              },
-              review: {
-                "@type": "Review",
-                reviewRating: {
-                  "@type": "Rating",
-                  ratingValue: "5",
-                  bestRating: "5",
-                },
-                author: {
-                  "@type": "Person",
-                  name: "Phụ huynh bé Minh",
-                },
-                reviewBody:
-                  "Bé nhà mình rất thích học trên Cú Thông Minh, đặc biệt là các trò chơi toán học. Giao diện dễ sử dụng và nội dung phong phú.",
-                datePublished: "2025-03-15",
-              },
             }),
           }}
         />
@@ -245,6 +204,9 @@ export default function UpgradePage() {
               <div className="w-full bg-white/60 rounded-xl p-3 mb-4 text-center backdrop-blur-sm">
                 <s className="text-gray-500 font-bold block text-lg">{PREMIUM_LIST_PRICE.toLocaleString("vi-VN")}đ</s>
                 <span className="text-4xl font-black text-[#F57F17]">{PREMIUM_PRICE.toLocaleString("vi-VN")}đ</span>
+                <span className="block text-xs font-semibold text-slate-600 mt-1">
+                  Đã bao gồm thuế GTGT • Thanh toán 1 lần, kích hoạt tự động
+                </span>
               </div>
 
               <UpgradeActionButton
@@ -252,39 +214,6 @@ export default function UpgradePage() {
                 priceFormatted={PREMIUM_PRICE.toLocaleString("vi-VN")}
                 colorDef="orange"
               />
-            </div>
-          </section>
-
-          {/* ============================================ */}
-          {/* SECTION 4: TESTIMONIALS                      */}
-          {/* ============================================ */}
-          <section className="w-full max-w-5xl mb-16">
-            <h2 className="text-2xl md:text-3xl font-extrabold text-center text-[#8B4513] mb-8">
-              Phụ huynh nói gì về <span className="text-orange-500">Cú Thông Minh</span>?
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {TESTIMONIALS.map((t, i) => (
-                <div
-                  key={i}
-                  className="bg-white rounded-2xl p-6 shadow-md border border-slate-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-                >
-                  {/* Stars */}
-                  <div className="flex gap-1 mb-4">
-                    {[...Array(5)].map((_, j) => (
-                      <Star key={j} className="w-5 h-5 text-amber-400 fill-amber-400" />
-                    ))}
-                  </div>
-                  {/* Quote */}
-                  <p className="text-slate-600 font-medium leading-relaxed mb-5 text-sm md:text-base italic">
-                    &ldquo;{t.text}&rdquo;
-                  </p>
-                  {/* Author */}
-                  <div className="border-t border-slate-100 pt-4">
-                    <p className="font-extrabold text-slate-800">{t.author}</p>
-                    <p className="text-orange-500 font-semibold text-sm">{t.role}</p>
-                  </div>
-                </div>
-              ))}
             </div>
           </section>
 

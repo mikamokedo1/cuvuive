@@ -6,6 +6,7 @@ import { AppStructuredData } from "@/app/AppStructuredData";
 import { ClientProviders } from "@/context/ClientProviders";
 import { AutoRecoveryBoundary } from "@/components/common/AutoRecoveryBoundary";
 import { FacebookMessenger } from "@/components/common/FacebookMessenger";
+import { WebMcpProvider } from "@/components/common/WebMcpProvider";
 import { AppProviders } from "@/app/AppProviders";
 import { Suspense } from "react";
 
@@ -136,12 +137,30 @@ export default async function RootLayout({
         {/* Preconnect for Google Analytics — reduces connection setup time */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        {/* Agent Discovery & ARD Link Tags (RFC 8288 / ARD / SEP-1649) */}
+        <link rel="api-catalog" href="/.well-known/api-catalog" />
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+        <link rel="service-desc" href="/.well-known/mcp/server-card.json" />
+        <link rel="agent-skills" href="/.well-known/agent-skills/index.json" />
+        <link rel="help" href="/llms.txt" />
+        {/* Search for Agents discovery metadata */}
+        <meta
+          name="agent:instructions"
+          content="Use this search API to find educational games, learning roadmaps (ages 3-8), parenting blog guides, free parent tools, and pricing across cuthongminh.com with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."
+        />
+        <meta name="agent:endpoint" content="https://cuthongminh.com/.well-known/search?q={query}" />
+        <meta name="agent:method" content="GET" />
+        <meta
+          name="agent:documentation"
+          content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+        />
       </head>
       <body
         className={`${baloo2.variable} ${nunitoSans.variable} ${beVietnamPro.variable} antialiased`}
         suppressHydrationWarning
       >
         <AppStructuredData />
+        <WebMcpProvider />
         <AutoRecoveryBoundary>
           <ClientProviders>
             {children}
